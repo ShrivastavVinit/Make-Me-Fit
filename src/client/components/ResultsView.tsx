@@ -13,6 +13,22 @@ const GOAL_LABELS: Record<string, string> = {
     fat_loss: 'Fat Loss', muscle_build: 'Muscle Build', gain: 'Weight Gain',
 };
 
+/* Sparkle / celebration icon */
+const SparkleIcon = () => (
+    <svg className="mmf-results__sparkle" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <defs>
+            <linearGradient id="mmf-sparkle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#4fc3f7" />
+                <stop offset="100%" stopColor="#7c4dff" />
+            </linearGradient>
+        </defs>
+        <path fill="url(#mmf-sparkle-grad)"
+            d="M12 2l2.09 6.26L20.18 10l-6.09 1.74L12 18l-2.09-6.26L3.82 10l6.09-1.74L12 2z" />
+        <circle cx="19" cy="5" r="1.5" fill="url(#mmf-sparkle-grad)" opacity="0.6" />
+        <circle cx="5" cy="19" r="1" fill="url(#mmf-sparkle-grad)" opacity="0.4" />
+    </svg>
+);
+
 export default function ResultsView({ id, announce }: Props) {
     const [data, setData] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -49,7 +65,10 @@ export default function ResultsView({ id, announce }: Props) {
 
     return (
         <section className="mmf-results" aria-labelledby="results-heading">
-            <h2 id="results-heading" className="mmf-results__heading">Your Fitness Plan</h2>
+            <h2 id="results-heading" className="mmf-results__heading">
+                Your Fitness Plan
+                <SparkleIcon />
+            </h2>
             <div className="mmf-results__actions no-print">
                 <button className="mmf-btn mmf-btn--secondary" onClick={() => navigate('form')} aria-label="Edit inputs">
                     Edit Inputs

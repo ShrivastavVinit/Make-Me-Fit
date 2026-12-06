@@ -22,6 +22,29 @@ const INIT: Record<string, string> = {
 
 interface Props { announce: (msg: string) => void }
 
+/* Decorative fitness-themed SVG */
+const HeroSvg = () => (
+    <svg className="mmf-form-view__hero" viewBox="0 0 200 60" width="200" height="60" aria-hidden="true">
+        <defs>
+            <linearGradient id="mmf-hero-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#4fc3f7" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#7c4dff" stopOpacity="0.6" />
+            </linearGradient>
+        </defs>
+        {/* Running figure silhouette */}
+        <circle cx="45" cy="12" r="6" fill="url(#mmf-hero-grad)" />
+        <path d="M38 22 L45 18 L52 22 L48 35 L55 50 L50 51 L45 38 L40 51 L35 50 L42 35 Z"
+            fill="url(#mmf-hero-grad)" />
+        <path d="M38 25 L28 30 M52 25 L60 20" stroke="url(#mmf-hero-grad)"
+            strokeWidth="2.5" strokeLinecap="round" fill="none" />
+        {/* Decorative lines */}
+        <line x1="80" y1="30" x2="190" y2="30" stroke="url(#mmf-hero-grad)"
+            strokeWidth="1" strokeDasharray="4 4" opacity="0.4" />
+        <line x1="80" y1="35" x2="160" y2="35" stroke="url(#mmf-hero-grad)"
+            strokeWidth="1" strokeDasharray="4 4" opacity="0.25" />
+    </svg>
+);
+
 export default function FormView({ announce }: Props) {
     const [form, setForm] = useState({ ...INIT });
     const [errors, setErrors] = useState<Record<string, string>>({});
@@ -98,6 +121,7 @@ export default function FormView({ announce }: Props) {
 
     return (
         <section className="mmf-form-view" aria-labelledby="form-heading">
+            <HeroSvg />
             <h2 id="form-heading" className="mmf-form-view__heading">Create Your Fitness Plan</h2>
             {serverError && <div className="mmf-alert mmf-alert--danger" role="alert">{serverError}</div>}
             <form onSubmit={submit} noValidate className="mmf-form">
@@ -110,7 +134,7 @@ export default function FormView({ announce }: Props) {
                     {sel('meal_preference', 'Meal Preference', MEALS)}
                     {sel('goal', 'Goal', GOALS)}
                 </div>
-                <button type="submit" className="mmf-btn mmf-btn--primary mmf-form__submit"
+                <button type="submit" className="mmf-btn mmf-btn--gradient mmf-form__submit"
                     disabled={loading} aria-label="Generate fitness plan">
                     {loading
                         ? <><span className="mmf-spinner" aria-hidden="true" /> Generating…</>

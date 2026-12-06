@@ -49,17 +49,26 @@ export default function App() {
     }, []);
 
     return (
-        <div className="mmf">
-            <Header currentView={route.view} />
-            <main className="mmf__main">
-                <div aria-live="polite" aria-atomic="true" className="mmf__sr-only">
-                    {announcement}
-                </div>
-                {route.view === 'form' && <FormView announce={announce} />}
-                {route.view === 'results' && <ResultsView id={route.id} announce={announce} />}
-                {route.view === 'history' && <HistoryView announce={announce} />}
-            </main>
-            <Disclaimer />
-        </div>
+        <>
+            {/* Floating background orbs */}
+            <div className="mmf-bg-orbs" aria-hidden="true">
+                <div className="mmf-bg-orbs__orb mmf-bg-orbs__orb--1" />
+                <div className="mmf-bg-orbs__orb mmf-bg-orbs__orb--2" />
+                <div className="mmf-bg-orbs__orb mmf-bg-orbs__orb--3" />
+                <div className="mmf-bg-orbs__orb mmf-bg-orbs__orb--4" />
+            </div>
+            <div className="mmf">
+                <Header currentView={route.view} />
+                <main className="mmf__main">
+                    <div aria-live="polite" aria-atomic="true" className="mmf__sr-only">
+                        {announcement}
+                    </div>
+                    {route.view === 'form' && <FormView announce={announce} />}
+                    {route.view === 'results' && <ResultsView id={route.id} announce={announce} />}
+                    {route.view === 'history' && <HistoryView announce={announce} />}
+                </main>
+                <Disclaimer />
+            </div>
+        </>
     );
 }

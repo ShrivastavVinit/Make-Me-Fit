@@ -17,9 +17,25 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: '1806045383e05b10477cba29feaad321'
                     }
+                    '3eee5c9b83a45b10477cba29feaad3d5': {
+                        table: 'sys_scope_privilege'
+                        id: '3eee5c9b83a45b10477cba29feaad3d5'
+                    }
                     '4006c05383e05b10477cba29feaad327': {
                         table: 'sys_scope_privilege'
                         id: '4006c05383e05b10477cba29feaad327'
+                    }
+                    '72eedcdb83a45b10477cba29feaad323': {
+                        table: 'sys_scope_privilege'
+                        id: '72eedcdb83a45b10477cba29feaad323'
+                    }
+                    '76eedcdb83a45b10477cba29feaad31d': {
+                        table: 'sys_scope_privilege'
+                        id: '76eedcdb83a45b10477cba29feaad31d'
+                    }
+                    '7eeedcdb83a45b10477cba29feaad32a': {
+                        table: 'sys_scope_privilege'
+                        id: '7eeedcdb83a45b10477cba29feaad32a'
                     }
                     '9406045383e05b10477cba29feaad312': {
                         table: 'sys_scope_privilege'
@@ -32,6 +48,10 @@ declare global {
                     'activity-factor-property': {
                         table: 'sys_properties'
                         id: 'a1cc0f9271ad4e1cb46379397f58e589'
+                    }
+                    baee5c9b83a45b10477cba29feaad3cf: {
+                        table: 'sys_scope_privilege'
+                        id: 'baee5c9b83a45b10477cba29feaad3cf'
                     }
                     bom_json: {
                         table: 'sys_module'
@@ -60,6 +80,18 @@ declare global {
                     'delta-muscle-build-property': {
                         table: 'sys_properties'
                         id: 'e766cace983a4f519d4ae74fe8ccedf7'
+                    }
+                    f6eedcdb83a45b10477cba29feaad319: {
+                        table: 'sys_scope_privilege'
+                        id: 'f6eedcdb83a45b10477cba29feaad319'
+                    }
+                    feeedcdb83a45b10477cba29feaad326: {
+                        table: 'sys_scope_privilege'
+                        id: 'feeedcdb83a45b10477cba29feaad326'
+                    }
+                    ffee5c9b83a45b10477cba29feaad331: {
+                        table: 'sys_scope_privilege'
+                        id: 'ffee5c9b83a45b10477cba29feaad331'
                     }
                     'fit-profile-bmr-read-acl': {
                         table: 'sys_security_acl'

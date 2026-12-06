@@ -6,6 +6,38 @@ import { navigate } from '../app';
 
 interface Props { announce: (msg: string) => void }
 
+/* Enhanced empty-state clipboard illustration */
+const EmptyClipboardSvg = () => (
+    <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true" className="mmf-empty-state__icon">
+        <defs>
+            <linearGradient id="mmf-clip-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#4fc3f7" stopOpacity="0.5" />
+                <stop offset="100%" stopColor="#7c4dff" stopOpacity="0.5" />
+            </linearGradient>
+        </defs>
+        {/* Clipboard body */}
+        <rect x="18" y="14" width="44" height="56" rx="4" fill="none"
+            stroke="url(#mmf-clip-grad)" strokeWidth="2" />
+        {/* Clip top */}
+        <rect x="28" y="8" width="24" height="12" rx="3" fill="none"
+            stroke="url(#mmf-clip-grad)" strokeWidth="2" />
+        {/* Lines representing content */}
+        <line x1="28" y1="32" x2="52" y2="32" stroke="url(#mmf-clip-grad)"
+            strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+        <line x1="28" y1="40" x2="48" y2="40" stroke="url(#mmf-clip-grad)"
+            strokeWidth="2" strokeLinecap="round" opacity="0.4" />
+        <line x1="28" y1="48" x2="44" y2="48" stroke="url(#mmf-clip-grad)"
+            strokeWidth="2" strokeLinecap="round" opacity="0.3" />
+        {/* Decorative plus */}
+        <circle cx="62" cy="60" r="8" fill="none" stroke="url(#mmf-clip-grad)"
+            strokeWidth="1.5" opacity="0.4" />
+        <line x1="62" y1="56" x2="62" y2="64" stroke="url(#mmf-clip-grad)"
+            strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+        <line x1="58" y1="60" x2="66" y2="60" stroke="url(#mmf-clip-grad)"
+            strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+    </svg>
+);
+
 export default function HistoryView({ announce }: Props) {
     const [items, setItems] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
@@ -35,13 +67,7 @@ export default function HistoryView({ announce }: Props) {
             </div>
             {items.length === 0 ? (
                 <div className="mmf-empty-state" role="status">
-                    <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"
-                        className="mmf-empty-state__icon">
-                        <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor"
-                            strokeWidth="2" opacity="0.3" />
-                        <path d="M22 34 l6 6 l14-14" fill="none" stroke="currentColor"
-                            strokeWidth="3" strokeLinecap="round" />
-                    </svg>
+                    <EmptyClipboardSvg />
                     <p>No plans yet. Create your first fitness plan!</p>
                 </div>
             ) : (
