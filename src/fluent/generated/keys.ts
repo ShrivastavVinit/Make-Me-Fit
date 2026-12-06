@@ -296,6 +296,10 @@ declare global {
                         id: '2595d82eef1a4ed9b61c5cc82a4eb583'
                         deleted: true
                     }
+                    'styles/theme.css': {
+                        table: 'sys_ux_theme_asset'
+                        id: '211c79050a9f48bc8d5b0cb8c1b3f2b5'
+                    }
                     'validate-and-calculate-br': {
                         table: 'sys_script'
                         id: '3cf90dedb3f446209c4eeb595718d890'
