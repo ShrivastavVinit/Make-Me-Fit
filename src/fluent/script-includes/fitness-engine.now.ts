@@ -49,6 +49,14 @@ ScriptInclude({
     accessibleFrom: 'package_private',
 })
 
+ScriptInclude({
+    $id: Now.ID['FitnessPDFGenerator'],
+    name: 'FitnessPDFGenerator',
+    script: Now.include('../../server/script-includes/fitness-pdf-generator.js'),
+    description: 'Generates PDF attachments for diet and workout plan records',
+    accessibleFrom: 'package_private',
+})
+
 // Keep FitnessEngine as a public-facing facade for external consumers
 ScriptInclude({
     $id: Now.ID['FitnessEngine'],

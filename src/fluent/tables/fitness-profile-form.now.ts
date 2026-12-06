@@ -35,5 +35,27 @@ Form({
                 },
             ],
         },
+        {
+            caption: 'Diet Plans',
+            content: [
+                {
+                    layout: 'one-column' as const,
+                    elements: [
+                        { type: 'list' as const, listType: '12M' as const, listRef: 'x_1137390_make_me_diet_plan.fitness_profile' },
+                    ],
+                },
+            ],
+        },
+        {
+            caption: 'Workout Plans',
+            content: [
+                {
+                    layout: 'one-column' as const,
+                    elements: [
+                        { type: 'list' as const, listType: '12M' as const, listRef: 'x_1137390_make_me_wk_plan.fitness_profile' },
+                    ],
+                },
+            ],
+        },
     ],
 })

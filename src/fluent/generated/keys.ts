@@ -25,6 +25,10 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: '4006c05383e05b10477cba29feaad327'
                     }
+                    '691a45fc83419390477cba29feaad32c': {
+                        table: 'sys_scope_privilege'
+                        id: '691a45fc83419390477cba29feaad32c'
+                    }
                     '72eedcdb83a45b10477cba29feaad323': {
                         table: 'sys_scope_privilege'
                         id: '72eedcdb83a45b10477cba29feaad323'
@@ -80,6 +84,22 @@ declare global {
                     'delta-muscle-build-property': {
                         table: 'sys_properties'
                         id: 'e766cace983a4f519d4ae74fe8ccedf7'
+                    }
+                    'diet-plan-create-acl': {
+                        table: 'sys_security_acl'
+                        id: 'd10f400882414182a06c03a01152cbed'
+                    }
+                    'diet-plan-delete-acl': {
+                        table: 'sys_security_acl'
+                        id: '22eee4c438434e5ea7c21d8eab0a5167'
+                    }
+                    'diet-plan-read-acl': {
+                        table: 'sys_security_acl'
+                        id: '78f33a014eec48ea865a87db772fc6d4'
+                    }
+                    'diet-plan-write-acl': {
+                        table: 'sys_security_acl'
+                        id: 'f635dbb0f75b4e82abb76dcb9e86cb4e'
                     }
                     f6eedcdb83a45b10477cba29feaad319: {
                         table: 'sys_scope_privilege'
@@ -181,6 +201,10 @@ declare global {
                         table: 'sys_script_include'
                         id: 'e658b3bf809d4aa3a75fae96f1db57d1'
                     }
+                    FitnessPDFGenerator: {
+                        table: 'sys_script_include'
+                        id: 'a6a35d347b804457aa9bcf785c461828'
+                    }
                     FitnessResponseHelper: {
                         table: 'sys_script_include'
                         id: '4b7abd4e53e242ffbad6ad8aa1016553'
@@ -274,6 +298,10 @@ declare global {
                         table: 'sys_module'
                         id: '2e609d8d55fb46589b04e9d17773ee82'
                     }
+                    'src_server_script-includes_fitness-pdf-generator_js': {
+                        table: 'sys_module'
+                        id: 'b0992e5ee22d4a219ca70e093d84db05'
+                    }
                     'src_server_script-includes_fitness-response-helper_js': {
                         table: 'sys_module'
                         id: '114415f13b164817832413aa5a0c15c8'
@@ -304,8 +332,32 @@ declare global {
                         table: 'sys_script'
                         id: '3cf90dedb3f446209c4eeb595718d890'
                     }
+                    'wk-plan-create-acl': {
+                        table: 'sys_security_acl'
+                        id: 'a1b505eae99d4bbd9df27693d654ea75'
+                    }
+                    'wk-plan-delete-acl': {
+                        table: 'sys_security_acl'
+                        id: 'd534a6ec59ce4245857f54f10ce54acc'
+                    }
+                    'wk-plan-read-acl': {
+                        table: 'sys_security_acl'
+                        id: 'cb826eb4a74f4e2e819e674edcd771e0'
+                    }
+                    'wk-plan-write-acl': {
+                        table: 'sys_security_acl'
+                        id: 'dbed54d385354132a15c6b7bc557d373'
+                    }
                 }
                 composite: [
+                    {
+                        table: 'sys_dictionary'
+                        id: '0045d2872095411398cdab85d27ee2bb'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'days_count'
+                        }
+                    },
                     {
                         table: 'sys_dictionary'
                         id: '02ad0a7635f1447999f97317d3d1144c'
@@ -339,6 +391,23 @@ declare global {
                         id: '064ab5a278bd4b98a0d1b2dd49068614'
                         key: {
                             name: 'x_1137390_make_me/main'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '06b84767c77546588e8f5afc1a6f901d'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'goal'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '0799dc32c78e4dbdb7a33f8aa3366bfb'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'fitness_profile'
+                            language: 'en'
                         }
                     },
                     {
@@ -394,6 +463,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '0bafe407aca0492397c4cdb5883f5f4a'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'goal'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '0c8db2608e06424b9ee59547c67e26b8'
                         key: {
@@ -446,6 +524,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: '10bb0d7c83419390477cba29feaad342'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            caption: 'NULL'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_user_role_contains'
                         id: '1283951f01ac4832ac2947e9ddbbc7a9'
                         key: {
@@ -488,6 +581,48 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '14bb457483819390477cba29feaad39b'
+                        key: {
+                            sys_ui_section: {
+                                id: '10bb0d7c83419390477cba29feaad342'
+                                key: {
+                                    name: 'x_1137390_make_me_diet_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'summary'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '18bb457483819390477cba29feaad399'
+                        key: {
+                            sys_ui_section: {
+                                id: '10bb0d7c83419390477cba29feaad342'
+                                key: {
+                                    name: 'x_1137390_make_me_diet_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'plan_json'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '19269f1dfda1430a9d202f3934e528cb'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '198a85c15b8a4cdf8a5a9b8b698b15a5'
                         key: {
@@ -507,6 +642,29 @@ declare global {
                             name: 'x_1137390_make_me_fit_profile'
                             element: 'maintenance_calories'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '1f951961139b400198e9977ab8aa43f0'
+                        key: {
+                            name: 'x_1137390_make_me_fit_profile'
+                            caption: 'Workout Plans'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '200d2873281e42bab11ed03cf3e7359c'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'summary'
                         }
                     },
                     {
@@ -573,6 +731,17 @@ declare global {
                         id: '2b9709168a68491d91f9cdbfa03490b5'
                         key: {
                             name: 'x_1137390_make_me/main.js.map'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '2f354c44ea1c4cab93e7c0a95521c4fb'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'goal'
+                            value: 'muscle_build'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -686,6 +855,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '439b817483819390477cba29feaad3b6'
+                        key: {
+                            sys_ui_section: {
+                                id: '7a9b817483819390477cba29feaad3ad'
+                                key: {
+                                    name: 'x_1137390_make_me_wk_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'summary'
+                            position: '1'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '45cbabf7d2b842aeb7705ea42b3b69cb'
                         key: {
@@ -702,6 +888,15 @@ declare global {
                         key: {
                             application_file: 'bfc717e8c2fe4d6c81ddf57e8376fc39'
                             source_artifact: '306f904883134a6db8d097b4cdeacc38'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '48d1fa18d351489680ed6a059740abf1'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'plan_json'
+                            language: 'en'
                         }
                     },
                     {
@@ -726,12 +921,70 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '4b9b817483819390477cba29feaad3b4'
+                        key: {
+                            sys_ui_section: {
+                                id: '7a9b817483819390477cba29feaad3ad'
+                                key: {
+                                    name: 'x_1137390_make_me_wk_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'days_count'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '4c4ac9047561482683f84e595e9d11a8'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'fitness_profile'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '4d2f093ed6e24272bb02f7fe3b018daa'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '4d3ba94bfa8d4a12aa18d0d8e652d096'
                         key: {
                             name: 'x_1137390_make_me_fit_profile'
                             element: 'bmr'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '4f9b817483819390477cba29feaad3b7'
+                        key: {
+                            sys_ui_section: {
+                                id: '7a9b817483819390477cba29feaad3ad'
+                                key: {
+                                    name: 'x_1137390_make_me_wk_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'plan_json'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'ua_table_licensing_config'
+                        id: '4fa1f310f64541b099f8759674b74667'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
                         }
                     },
                     {
@@ -800,6 +1053,22 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
+                        id: '59c92fc6a4ad43de83e7987c4f0c9a1a'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'summary'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '5a4e6d6ea21f49a08f18f0cc6897d125'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'plan_json'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
                         id: '5d119c2efaf24fd4a65df22d7d4b2e72'
                         key: {
                             name: 'x_1137390_make_me_fit_profile'
@@ -819,6 +1088,26 @@ declare global {
                         key: {
                             name: 'x_1137390_make_me_fit_profile'
                             element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '60f205b1a3df4ddbbd64bc7d17bae2d9'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'goal'
+                            value: 'gain'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '62735bc52b434bc79b0a493ceaf1ea9f'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'summary'
+                            language: 'en'
                         }
                     },
                     {
@@ -849,6 +1138,28 @@ declare global {
                         key: {
                             name: 'x_1137390_make_me_fit_profile'
                             element: 'target_calories'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '6855c6f2f76a47dab2c2f48436de3a34'
+                        key: {
+                            sys_security_acl: 'dbed54d385354132a15c6b7bc557d373'
+                            sys_user_role: {
+                                id: '2aa4e31f74da47008fe1f607840ea30b'
+                                key: {
+                                    name: 'x_1137390_make_me.user'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '6ee895eb5f59456a9c4c5c97cb95fc2f'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'NULL'
+                            language: 'en'
                         }
                     },
                     {
@@ -905,6 +1216,48 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '78b9b54cde0c4e8eb6eaf0da6601c93b'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'fitness_profile'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '7a9b817483819390477cba29feaad3ad'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            caption: 'NULL'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '7f2a0bc739e04c0eb6bded86c3cf594e'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'days_count'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '82787caa757246e2bcd1c9134fcbf1f4'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'goal'
+                            value: 'fat_loss'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '82e66e5a4bfb43eeb3479e349da6330b'
                         key: {
@@ -918,6 +1271,50 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '849fbf8b7c2949f8957bf7a94e10cc49'
+                        key: {
+                            sys_security_acl: '78f33a014eec48ea865a87db772fc6d4'
+                            sys_user_role: {
+                                id: '2aa4e31f74da47008fe1f607840ea30b'
+                                key: {
+                                    name: 'x_1137390_make_me.user'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '85d1f2272f2942e5ab7c4387ce9772bb'
+                        key: {
+                            sys_ui_section: {
+                                id: 'a29ca69379684290805adc7fa17e6e3c'
+                                key: {
+                                    name: 'x_1137390_make_me_fit_profile'
+                                    caption: 'Diet Plans'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '12M.x_1137390_make_me_fit_profile.x_1137390_make_me_diet_plan.fitness_profile'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '86d324b46654473a93e5155c997f2dcc'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'summary'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '887d447158ce4ed19041d8025cb93956'
                         key: {
@@ -926,6 +1323,19 @@ declare global {
                             value: 'non_veg'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '8a71e4ba931b4268a3493c772ee69c26'
+                        key: {
+                            sys_security_acl: 'd534a6ec59ce4245857f54f10ce54acc'
+                            sys_user_role: {
+                                id: '30e39d38949d405d9c356e466209d9d9'
+                                key: {
+                                    name: 'x_1137390_make_me.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -968,6 +1378,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '8c7c32c65e09419ebdc3c7282cfc58e8'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'plan_json'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '8d53840e85df42ac9ae4fdb14106db3d'
                         key: {
@@ -997,6 +1415,36 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '90bb457483819390477cba29feaad39c'
+                        key: {
+                            sys_ui_section: {
+                                id: '10bb0d7c83419390477cba29feaad342'
+                                key: {
+                                    name: 'x_1137390_make_me_diet_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'days_count'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '920a74dc477f435caf2969efe4d83fa1'
+                        key: {
+                            sys_security_acl: 'd10f400882414182a06c03a01152cbed'
+                            sys_user_role: {
+                                id: '2aa4e31f74da47008fe1f607840ea30b'
+                                key: {
+                                    name: 'x_1137390_make_me.user'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '94b1cce733f84c2d8b3ef2c70e82ed70'
                         key: {
                             sys_ui_section: {
@@ -1018,10 +1466,44 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '94bb457483819390477cba29feaad39a'
+                        key: {
+                            sys_ui_section: {
+                                id: '10bb0d7c83419390477cba29feaad342'
+                                key: {
+                                    name: 'x_1137390_make_me_diet_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'fitness_profile'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'ua_table_licensing_config'
                         id: '95db2546b1cf4c6abb661e8083071928'
                         key: {
                             name: 'x_1137390_make_me_fit_profile'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '98bb457483819390477cba29feaad398'
+                        key: {
+                            sys_ui_section: {
+                                id: '10bb0d7c83419390477cba29feaad342'
+                                key: {
+                                    name: 'x_1137390_make_me_diet_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'total_calories'
+                            position: '0'
                         }
                     },
                     {
@@ -1069,6 +1551,62 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: 'a0f51be2a5aa4857a9753dd6678eb199'
+                        key: {
+                            sys_ui_form: {
+                                id: 'c3be9a9cec834377b44387d9cdc0406c'
+                                key: {
+                                    name: 'x_1137390_make_me_fit_profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '1f951961139b400198e9977ab8aa43f0'
+                                key: {
+                                    name: 'x_1137390_make_me_fit_profile'
+                                    caption: 'Workout Plans'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'a29ca69379684290805adc7fa17e6e3c'
+                        key: {
+                            name: 'x_1137390_make_me_fit_profile'
+                            caption: 'Diet Plans'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'a2dbf32ed56b4b36baa58614d3e2868a'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'total_calories'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'a95d8a167e384bbc97be04b73fe78f03'
                         key: {
@@ -1091,6 +1629,40 @@ declare global {
                         key: {
                             name: 'x_1137390_make_me_fit_profile'
                             element: 'gender'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'b13c3066585c4e18aca8ba357281a38f'
+                        key: {
+                            sys_security_acl: 'cb826eb4a74f4e2e819e674edcd771e0'
+                            sys_user_role: {
+                                id: '2aa4e31f74da47008fe1f607840ea30b'
+                                key: {
+                                    name: 'x_1137390_make_me.user'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'b2cf2d3c87a1447e9a646d7ce42e8e99'
+                        key: {
+                            sys_security_acl: 'f635dbb0f75b4e82abb76dcb9e86cb4e'
+                            sys_user_role: {
+                                id: '2aa4e31f74da47008fe1f607840ea30b'
+                                key: {
+                                    name: 'x_1137390_make_me.user'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'b6eab41af8b74433af1c88f00ba3b120'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'goal'
                         }
                     },
                     {
@@ -1127,6 +1699,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'bb3d05fba7134b0cae349ca5097cf59f'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'NULL'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'bf177b7154a34267b6baa80d7b20cf8f'
                         key: {
@@ -1156,6 +1737,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: 'c28ad47067eb480aaa9a268a2bb7db13'
+                        key: {
+                            sys_ui_form: {
+                                id: 'c3be9a9cec834377b44387d9cdc0406c'
+                                key: {
+                                    name: 'x_1137390_make_me_fit_profile'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'a29ca69379684290805adc7fa17e6e3c'
+                                key: {
+                                    name: 'x_1137390_make_me_fit_profile'
+                                    caption: 'Diet Plans'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_form'
                         id: 'c3be9a9cec834377b44387d9cdc0406c'
                         key: {
@@ -1167,6 +1781,15 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'c53953d3882a42b3a42fb2a1b7eece09'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'days_count'
+                            language: 'en'
                         }
                     },
                     {
@@ -1189,6 +1812,23 @@ declare global {
                             }
                             element: '.end_split'
                             position: '17'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'cb9b817483819390477cba29feaad3b8'
+                        key: {
+                            sys_ui_section: {
+                                id: '7a9b817483819390477cba29feaad3ad'
+                                key: {
+                                    name: 'x_1137390_make_me_wk_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'fitness_profile'
+                            position: '4'
                         }
                     },
                     {
@@ -1230,6 +1870,19 @@ declare global {
                     },
                     {
                         table: 'sys_security_acl_role'
+                        id: 'cec832bd24dd4ac993f761dab8b49211'
+                        key: {
+                            sys_security_acl: '22eee4c438434e5ea7c21d8eab0a5167'
+                            sys_user_role: {
+                                id: '30e39d38949d405d9c356e466209d9d9'
+                                key: {
+                                    name: 'x_1137390_make_me.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
                         id: 'cf7563b2b1854367865c2bb40323fd0c'
                         key: {
                             sys_security_acl: 'a42b7bd744e348aba21050bc153bb50b'
@@ -1242,6 +1895,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'cf9b817483819390477cba29feaad3b6'
+                        key: {
+                            sys_ui_section: {
+                                id: '7a9b817483819390477cba29feaad3ad'
+                                key: {
+                                    name: 'x_1137390_make_me_wk_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'goal'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'd046b3b151cd4289b63bcafccc9527af'
                         key: {
@@ -1250,11 +1920,42 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'dae7a81ac964440182ff095fccb1fa28'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'plan_json'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'dca60cf44ba448fda1306d6f592ff12a'
                         key: {
                             name: 'x_1137390_make_me_fit_profile'
                             element: 'plan_version'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'de092f9d44584f20abfc1737157fc9d2'
+                        key: {
+                            sys_security_acl: 'a1b505eae99d4bbd9df27693d654ea75'
+                            sys_user_role: {
+                                id: '2aa4e31f74da47008fe1f607840ea30b'
+                                key: {
+                                    name: 'x_1137390_make_me.user'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'e3eb3b57d401429bac5140fb565ae90a'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
+                            element: 'total_calories'
+                            language: 'en'
                         }
                     },
                     {
@@ -1288,6 +1989,35 @@ declare global {
                         }
                     },
                     {
+                        table: 'ua_table_licensing_config'
+                        id: 'ee5122a63acd4f49b6807c03fe343ba5'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f0a8589c55cf4d58b1bac96938ce5118'
+                        key: {
+                            sys_ui_section: {
+                                id: '1f951961139b400198e9977ab8aa43f0'
+                                key: {
+                                    name: 'x_1137390_make_me_fit_profile'
+                                    caption: 'Workout Plans'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '12M.x_1137390_make_me_fit_profile.x_1137390_make_me_wk_plan.fitness_profile'
+                            position: '0'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'f4f792337d50417197ae662683e5111d'
                         key: {
@@ -1299,12 +2029,43 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_db_object'
+                        id: 'f561671b097b4967a15b43f18eeb762c'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'f6f75753abd945d3b8ae3513322a2c68'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'fitness_profile'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'fb8672c5786c406cb8ee851a0ef14e77'
+                        key: {
+                            name: 'x_1137390_make_me_wk_plan'
+                            element: 'days_count'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'fd51f858547f4744b3af69c44119312e'
                         key: {
                             name: 'x_1137390_make_me_fit_profile'
                             element: 'goal'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: 'fe28c6b029254306b37f3fc1341a10e0'
+                        key: {
+                            name: 'x_1137390_make_me_diet_plan'
                         }
                     },
                 ]

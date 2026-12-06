@@ -73,7 +73,7 @@ RestApi({
 })(request, response);`,
             shortDescription: 'Generate a fitness plan preview without saving a profile',
         },
-        // POST /profile — create profile + plan
+        // POST /profile — create profile + plan + child records + PDFs
         {
             $id: Now.ID['fitness-api-profile-create'],
             name: 'Create Profile',
@@ -96,6 +96,7 @@ RestApi({
         }
         var calculator = new x_1137390_make_me.FitnessCalculator();
         var metrics = calculator.calculateAll(body);
+        /* 1. Create the fitness profile record */
         var gr = new GlideRecord('x_1137390_make_me_fit_profile');
         gr.initialize();
         gr.setValue('user', gs.getUserID());
@@ -117,12 +118,47 @@ RestApi({
             helper.error(response, 'INSERT_FAILED', 'Could not create profile record', 500);
             return;
         }
+        /* 2. Generate plans */
         var mealGen = new x_1137390_make_me.FitnessMealPlan();
         var mealPlan = mealGen.generate(metrics.targetCalories, body.meal_preference, body.goal);
         var workoutGen = new x_1137390_make_me.FitnessWorkoutPlan();
         var workoutPlan = workoutGen.generate(body.goal);
+        /* 3. Create Diet Plan child record */
+        var dietGr = new GlideRecord('x_1137390_make_me_diet_plan');
+        dietGr.initialize();
+        dietGr.setValue('fitness_profile', sysId);
+        dietGr.setValue('summary', metrics.targetCalories + ' kcal/day - 7 day meal plan (' + body.meal_preference + ')');
+        dietGr.setValue('total_calories', metrics.targetCalories);
+        dietGr.setValue('days_count', 7);
+        dietGr.setValue('plan_json', JSON.stringify(mealPlan));
+        var dietSysId = dietGr.insert();
+        /* 4. Create Workout Plan child record */
+        var wkGr = new GlideRecord('x_1137390_make_me_wk_plan');
+        wkGr.initialize();
+        wkGr.setValue('fitness_profile', sysId);
+        wkGr.setValue('summary', '6-day ' + body.goal.replace(/_/g, ' ') + ' workout routine');
+        wkGr.setValue('goal', body.goal);
+        wkGr.setValue('days_count', 7);
+        wkGr.setValue('plan_json', JSON.stringify(workoutPlan));
+        var wkSysId = wkGr.insert();
+        /* 5. Generate and attach PDFs */
+        try {
+            var pdfGen = new x_1137390_make_me.FitnessPDFGenerator();
+            if (dietSysId) {
+                pdfGen.generateDietPlanPDF(String(dietSysId), mealPlan, metrics.targetCalories);
+                gs.info('[MMF] Diet plan PDF attached to ' + dietSysId);
+            }
+            if (wkSysId) {
+                pdfGen.generateWorkoutPlanPDF(String(wkSysId), workoutPlan, body.goal);
+                gs.info('[MMF] Workout plan PDF attached to ' + wkSysId);
+            }
+        } catch (pdfErr) {
+            gs.error('[MMF] PDF generation failed (non-fatal): ' + pdfErr.message);
+        }
         helper.success(response, {
             sys_id: String(sysId),
+            diet_plan_id: dietSysId ? String(dietSysId) : null,
+            workout_plan_id: wkSysId ? String(wkSysId) : null,
             schemaVersion: 1,
             metrics: metrics,
             mealPlan: mealPlan,
