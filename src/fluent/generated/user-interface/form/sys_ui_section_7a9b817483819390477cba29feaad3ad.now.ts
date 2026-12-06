@@ -40,20 +40,11 @@ Record({
     },
 })
 Record({
-    $id: Now.ID['4f9b817483819390477cba29feaad3b7'],
-    table: 'sys_ui_element',
-    data: {
-        element: 'plan_json',
-        position: 3,
-        sys_ui_section: '7a9b817483819390477cba29feaad3ad',
-    },
-})
-Record({
-    $id: Now.ID['cb9b817483819390477cba29feaad3b8'],
+    $id: Now.ID['8c3c09b483819390477cba29feaad3f9'],
     table: 'sys_ui_element',
     data: {
         element: 'fitness_profile',
-        position: 4,
+        position: 3,
         sys_ui_section: '7a9b817483819390477cba29feaad3ad',
     },
 })

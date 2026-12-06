@@ -966,6 +966,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '4f9b817483819390477cba29feaad3b7'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7a9b817483819390477cba29feaad3ad'
@@ -1375,6 +1376,23 @@ declare global {
                         key: {
                             name: 'x_1137390_make_me_fit_profile'
                             element: 'meal_preference'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8c3c09b483819390477cba29feaad3f9'
+                        key: {
+                            sys_ui_section: {
+                                id: '7a9b817483819390477cba29feaad3ad'
+                                key: {
+                                    name: 'x_1137390_make_me_wk_plan'
+                                    caption: 'NULL'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'fitness_profile'
+                            position: '3'
                         }
                     },
                     {
@@ -1817,6 +1835,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: 'cb9b817483819390477cba29feaad3b8'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: '7a9b817483819390477cba29feaad3ad'
