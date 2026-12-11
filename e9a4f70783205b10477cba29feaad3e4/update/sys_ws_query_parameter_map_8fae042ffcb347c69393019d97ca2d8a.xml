@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_query_parameter_map">
+    <sys_ws_query_parameter_map action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_ws_query_parameter_map</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 07:53:09</sys_created_on>
+        <sys_id>8fae042ffcb347c69393019d97ca2d8a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>484a2574c6554bf59c86080cb65427c9</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_ws_query_parameter_map_8fae042ffcb347c69393019d97ca2d8a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 07:53:09</sys_updated_on>
+        <web_service_operation display_value="Get Profile">d7d33b823b6945d582d9ff57e1f294b0</web_service_operation>
+        <web_service_query_parameter display_value="id">484a2574c6554bf59c86080cb65427c9</web_service_query_parameter>
+    </sys_ws_query_parameter_map>
+</record_update>

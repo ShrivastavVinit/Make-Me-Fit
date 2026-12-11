@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 15:45:04</sys_created_on>
+        <sys_id>849fbf8b7c2949f8957bf7a94e10cc49</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1137390_make_me_diet_plan.x_1137390_make_me.user</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_security_acl display_value="x_1137390_make_me_diet_plan">78f33a014eec48ea865a87db772fc6d4</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_849fbf8b7c2949f8957bf7a94e10cc49</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 15:45:04</sys_updated_on>
+        <sys_user_role display_value="x_1137390_make_me.user" name="x_1137390_make_me.user">2aa4e31f74da47008fe1f607840ea30b</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

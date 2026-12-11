@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="b9f9813083819390477cba29feaad37f" label="Workout Plan" max_length="40" name="x_1137390_make_me_wk_plan" type="collection">
+        <element default="7" label="Days" max_length="40" name="days_count" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element display="true" label="Summary" max_length="200" name="summary" type="string"/>
+        <element choice="3" label="Goal" max_length="40" name="goal" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Muscle Build" sequence="2" value="muscle_build"/>
+                <element inactive_on_update="false" label="Weight Gain" sequence="3" value="gain"/>
+                <element inactive_on_update="false" label="Fat Loss" sequence="1" value="fat_loss"/>
+            </choice>
+        </element>
+        <element label="Plan Data (JSON)" max_length="65000" name="plan_json" type="string"/>
+        <element label="Fitness Profile" mandatory="true" max_length="32" name="fitness_profile" reference="x_1137390_make_me_fit_profile" type="reference"/>
+        <index name="index">
+            <element name="fitness_profile"/>
+        </index>
+    </element>
+</database>

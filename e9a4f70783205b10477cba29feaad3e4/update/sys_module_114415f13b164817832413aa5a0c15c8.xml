@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[// Script Include: FitnessResponseHelper
+// Provides consistent JSON response envelopes for REST API routes.
+// NOTE: Script Include files must NOT import Glide APIs — they are auto-available at runtime.
+
+/* global Class */
+/* eslint-disable no-undef */
+
+var FitnessResponseHelper = Class.create();
+FitnessResponseHelper.prototype = {
+    initialize: function () {
+        // Stateless utility
+    },
+
+    /**
+     * Sends a successful JSON response.
+     *
+     * @param {object} response   - Scripted REST API response object
+     * @param {object} data       - Payload to include in the response body
+     * @param {number} [statusCode] - HTTP status code (default 200)
+     */
+    success: function (response, data, statusCode) {
+        response.setContentType('application/json');
+        response.setStatus(statusCode || 200);
+        response.setBody({
+            status: 'success',
+            data: data
+        });
+    },
+
+    /**
+     * Sends an error JSON response.
+     *
+     * @param {object} response   - Scripted REST API response object
+     * @param {string} code       - Machine-readable error code (e.g. 'VALIDATION_ERROR')
+     * @param {string} message    - Human-readable description
+     * @param {number} statusCode - HTTP status code (e.g. 400, 403, 404, 500)
+     * @param {object} [fields]   - Optional field-level error map
+     */
+    error: function (response, code, message, statusCode, fields) {
+        response.setContentType('application/json');
+        response.setStatus(statusCode || 500);
+
+        var errorObj = {
+            code: code,
+            message: message
+        };
+
+        if (fields) {
+            var hasFields = false;
+            for (var key in fields) {
+                if (fields.hasOwnProperty(key)) {
+                    hasFields = true;
+                    break;
+                }
+            }
+            if (hasFields) {
+                errorObj.fields = fields;
+            }
+        }
+
+        response.setBody({
+            status: 'error',
+            error: errorObj
+        });
+    },
+
+    type: 'FitnessResponseHelper'
+};
+]]></content>
+        <external_source>false</external_source>
+        <path>x_1137390_make_me/x-1137390-make-me-fit/1.0.0/src/server/script-includes/fitness-response-helper.js</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 10:24:22</sys_created_on>
+        <sys_id>114415f13b164817832413aa5a0c15c8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1137390_make_me/x-1137390-make-me-fit/1.0.0/src/server/script-includes/fitness-response-helper.js</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_module_114415f13b164817832413aa5a0c15c8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 10:24:22</sys_updated_on>
+    </sys_module>
+</record_update>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>Calorie delta for weight gain goal</description>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>x_1137390_make_me.delta_gain</name>
+        <read_roles>admin</read_roles>
+        <suffix>delta_gain</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 07:53:04</sys_created_on>
+        <sys_id>2da5014963ea4dcb9b0dac0cb47170d3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1137390_make_me.delta_gain</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_properties_2da5014963ea4dcb9b0dac0cb47170d3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 07:53:04</sys_updated_on>
+        <type>string</type>
+        <value>400</value>
+        <write_roles>admin</write_roles>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=2da5014963ea4dcb9b0dac0cb47170d3"/>
+</record_update>

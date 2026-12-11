@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri>/api/x_1137390_make_me/make_me_fit/profile</default_operation_uri>
+        <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+        <http_method>POST</http_method>
+        <name>Create Profile</name>
+        <operation_script><![CDATA[(function process(request, response) {
+    var helper = new x_1137390_make_me.FitnessResponseHelper();
+    try {
+        var body = request.body ? request.body.data : {};
+        if (!body || typeof body !== 'object') {
+            helper.error(response, 'INVALID_INPUT', 'Request body is required', 400);
+            return;
+        }
+        var validator = new x_1137390_make_me.FitnessValidator();
+        var result = validator.validate(body);
+        if (!result.valid) {
+            helper.error(response, 'VALIDATION_ERROR', 'Validation failed', 400, result.errors);
+            return;
+        }
+        var calculator = new x_1137390_make_me.FitnessCalculator();
+        var metrics = calculator.calculateAll(body);
+        /* 1. Create the fitness profile record */
+        var gr = new GlideRecord('x_1137390_make_me_fit_profile');
+        gr.initialize();
+        gr.setValue('user', gs.getUserID());
+        gr.setValue('age', body.age);
+        gr.setValue('gender', body.gender);
+        gr.setValue('height', body.height);
+        gr.setValue('weight', body.weight);
+        gr.setValue('meal_preference', body.meal_preference);
+        gr.setValue('goal', body.goal);
+        gr.setValue('bmr', metrics.bmr);
+        gr.setValue('maintenance_calories', metrics.maintenanceCalories);
+        gr.setValue('target_calories', metrics.targetCalories);
+        gr.setValue('plan_version', '1.0.0');
+        if (body.fat_percentage !== undefined && body.fat_percentage !== null && body.fat_percentage !== '') {
+            gr.setValue('fat_percentage', body.fat_percentage);
+        }
+        var sysId = gr.insert();
+        if (!sysId) {
+            helper.error(response, 'INSERT_FAILED', 'Could not create profile record', 500);
+            return;
+        }
+        /* 2. Generate plans */
+        var mealGen = new x_1137390_make_me.FitnessMealPlan();
+        var mealPlan = mealGen.generate(metrics.targetCalories, body.meal_preference, body.goal);
+        var workoutGen = new x_1137390_make_me.FitnessWorkoutPlan();
+        var workoutPlan = workoutGen.generate(body.goal);
+        /* 3. Create Diet Plan child record */
+        var dietGr = new GlideRecord('x_1137390_make_me_diet_plan');
+        dietGr.initialize();
+        dietGr.setValue('fitness_profile', sysId);
+        dietGr.setValue('summary', metrics.targetCalories + ' kcal/day - 7 day meal plan (' + body.meal_preference + ')');
+        dietGr.setValue('total_calories', metrics.targetCalories);
+        dietGr.setValue('days_count', 7);
+        dietGr.setValue('plan_json', JSON.stringify(mealPlan));
+        var dietSysId = dietGr.insert();
+        /* 4. Create Workout Plan child record */
+        var wkGr = new GlideRecord('x_1137390_make_me_wk_plan');
+        wkGr.initialize();
+        wkGr.setValue('fitness_profile', sysId);
+        wkGr.setValue('summary', '6-day ' + body.goal.replace(/_/g, ' ') + ' workout routine');
+        wkGr.setValue('goal', body.goal);
+        wkGr.setValue('days_count', 7);
+        wkGr.setValue('plan_json', JSON.stringify(workoutPlan));
+        var wkSysId = wkGr.insert();
+        /* 5. Generate and attach PDFs */
+        try {
+            var pdfGen = new x_1137390_make_me.FitnessPDFGenerator();
+            if (dietSysId) {
+                pdfGen.generateDietPlanPDF(String(dietSysId), mealPlan, metrics.targetCalories);
+                gs.info('[MMF] Diet plan PDF attached to ' + dietSysId);
+            }
+            if (wkSysId) {
+                pdfGen.generateWorkoutPlanPDF(String(wkSysId), workoutPlan, body.goal);
+                gs.info('[MMF] Workout plan PDF attached to ' + wkSysId);
+            }
+        } catch (pdfErr) {
+            gs.error('[MMF] PDF generation failed (non-fatal): ' + pdfErr.message);
+        }
+        helper.success(response, {
+            sys_id: String(sysId),
+            diet_plan_id: dietSysId ? String(dietSysId) : null,
+            workout_plan_id: wkSysId ? String(wkSysId) : null,
+            schemaVersion: 1,
+            metrics: metrics,
+            mealPlan: mealPlan,
+            workoutPlan: workoutPlan,
+            disclaimer: 'General guidance only, not medical advice. Consult a professional.'
+        }, 201);
+    } catch (ex) {
+        gs.error('[MMF] Profile create error: ' + ex.message);
+        helper.error(response, 'INTERNAL_ERROR', 'An unexpected error occurred', 500);
+    }
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_1137390_make_me/v1/make_me_fit/profile</operation_uri>
+        <produces>application/json</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/profile</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description>Create a new fitness profile and generate a plan</short_description>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 07:53:08</sys_created_on>
+        <sys_id>666cc328fc654d279676b84c37693941</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Create Profile</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_ws_operation_666cc328fc654d279676b84c37693941</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 07:53:08</sys_updated_on>
+        <web_service_definition display_value="Make Me Fit API">cb30c9650f474a4cb13f7f45ae54911a</web_service_definition>
+        <web_service_version display_value="v1">dc09f81e6c15499b9423caca669a28f6</web_service_version>
+    </sys_ws_operation>
+</record_update>

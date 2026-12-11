@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1137390_make_me.FitnessCalculator</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>BMR and calorie calculations using Mifflin-St Jeor equation</description>
+        <mobile_callable>false</mobile_callable>
+        <name>FitnessCalculator</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[// Script Include: FitnessCalculator
+// BMR and calorie calculations using Mifflin-St Jeor equation.
+// NOTE: Script Include files must NOT import Glide APIs — gs is auto-available at runtime.
+
+/* global Class, gs */
+/* eslint-disable no-undef */
+
+var FitnessCalculator = Class.create();
+FitnessCalculator.prototype = {
+    initialize: function () {
+        // Stateless utility
+    },
+
+    /**
+     * Calculates BMR using the Mifflin-St Jeor formula.
+     *
+     * Male:   10 * weight + 6.25 * height - 5 * age + 5
+     * Female: 10 * weight + 6.25 * height - 5 * age - 161
+     *
+     * @param {string} gender - 'male' or 'female'
+     * @param {number} weight - Body weight in kilograms
+     * @param {number} height - Height in centimetres
+     * @param {number} age    - Age in years
+     * @returns {number} Rounded BMR in kcal/day
+     */
+    calculateBmr: function (gender, weight, height, age) {
+        var base = 10 * weight + 6.25 * height - 5 * age;
+        var modifier = gender === 'male' ? 5 : -161;
+        return Math.round(base + modifier);
+    },
+
+    /**
+     * Calculates BMR, maintenance calories, and goal-adjusted target calories.
+     * Reads system properties for activity factor, deltas, and calorie floors.
+     * Applies floor clamping with CALORIE_FLOOR_APPLIED warning.
+     *
+     * @param {object} data - { gender, weight, height, age, goal }
+     * @returns {{ bmr: number, maintenanceCalories: number, targetCalories: number, warnings: string[] }}
+     */
+    calculateAll: function (data) {
+        var gender = data.gender || 'male';
+        var weight = parseInt(data.weight, 10) || 0;
+        var height = parseInt(data.height, 10) || 0;
+        var age = parseInt(data.age, 10) || 0;
+        var goal = data.goal || 'fat_loss';
+
+        var bmr = this.calculateBmr(gender, weight, height, age);
+
+        var activityFactor = parseFloat(gs.getProperty('x_1137390_make_me.activity_factor')) || 1.55;
+        var maintenanceCalories = Math.round(bmr * activityFactor);
+
+        var deltaMap = {
+            fat_loss: 'x_1137390_make_me.delta_fat_loss',
+            muscle_build: 'x_1137390_make_me.delta_muscle_build',
+            gain: 'x_1137390_make_me.delta_gain'
+        };
+        var delta = parseInt(gs.getProperty(deltaMap[goal] || deltaMap.fat_loss), 10) || 0;
+
+        var minCalories = gender === 'male'
+            ? (parseInt(gs.getProperty('x_1137390_make_me.min_calories_male'), 10) || 1500)
+            : (parseInt(gs.getProperty('x_1137390_make_me.min_calories_female'), 10) || 1200);
+
+        var warnings = [];
+        var targetCalories = maintenanceCalories + delta;
+        if (targetCalories < minCalories) {
+            targetCalories = minCalories;
+            warnings.push('CALORIE_FLOOR_APPLIED');
+        }
+
+        return {
+            bmr: bmr,
+            maintenanceCalories: maintenanceCalories,
+            targetCalories: Math.round(targetCalories),
+            warnings: warnings
+        };
+    },
+
+    type: 'FitnessCalculator'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 10:24:23</sys_created_on>
+        <sys_id>069a4f9fcb6644d2b302873bb0816f8a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FitnessCalculator</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_script_include_069a4f9fcb6644d2b302873bb0816f8a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 10:24:23</sys_updated_on>
+    </sys_script_include>
+</record_update>
