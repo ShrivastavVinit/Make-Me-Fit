@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri>/api/x_1137390_make_me/make_me_fit/profile/{id}</default_operation_uri>
+        <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+        <http_method>GET</http_method>
+        <name>Get Profile</name>
+        <operation_script><![CDATA[(function process(request, response) {
+    var helper = new x_1137390_make_me.FitnessResponseHelper();
+    try {
+        var id = request.pathParams.id ? String(request.pathParams.id) : '';
+        if (!id) {
+            helper.error(response, 'MISSING_PARAM', 'Profile id is required', 400);
+            return;
+        }
+        var gr = new GlideRecord('x_1137390_make_me_fit_profile');
+        if (!gr.get(id)) {
+            helper.error(response, 'NOT_FOUND', 'Profile not found', 404);
+            return;
+        }
+        var userId = gs.getUserID();
+        var profileOwner = gr.getValue('user');
+        var isAdmin = gs.hasRole('admin') || gs.hasRole('x_1137390_make_me.admin');
+        if (profileOwner != userId && !isAdmin) {
+            helper.error(response, 'FORBIDDEN', 'You do not have access to this profile', 403);
+            return;
+        }
+        var data = {
+            gender: gr.getValue('gender') || 'male',
+            weight: parseInt(gr.getValue('weight'), 10) || 0,
+            height: parseInt(gr.getValue('height'), 10) || 0,
+            age: parseInt(gr.getValue('age'), 10) || 0,
+            goal: gr.getValue('goal') || 'fat_loss',
+            meal_preference: gr.getValue('meal_preference') || 'both'
+        };
+        var calculator = new x_1137390_make_me.FitnessCalculator();
+        var metrics = calculator.calculateAll(data);
+        var mealGen = new x_1137390_make_me.FitnessMealPlan();
+        var mealPlan = mealGen.generate(metrics.targetCalories, data.meal_preference, data.goal);
+        var workoutGen = new x_1137390_make_me.FitnessWorkoutPlan();
+        var workoutPlan = workoutGen.generate(data.goal);
+        helper.success(response, {
+            sys_id: id,
+            profile: {
+                age: data.age,
+                gender: data.gender,
+                goal: data.goal,
+                meal_preference: data.meal_preference,
+                plan_version: gr.getValue('plan_version'),
+                created_on: gr.getValue('sys_created_on')
+            },
+            schemaVersion: 1,
+            metrics: metrics,
+            mealPlan: mealPlan,
+            workoutPlan: workoutPlan,
+            disclaimer: 'General guidance only, not medical advice. Consult a professional.'
+        });
+    } catch (ex) {
+        gs.error('[MMF] Profile get error: ' + ex.message);
+        helper.error(response, 'INTERNAL_ERROR', 'An unexpected error occurred', 500);
+    }
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_1137390_make_me/v1/make_me_fit/profile/{id}</operation_uri>
+        <produces>application/json</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/profile/{id}</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description>Retrieve a fitness profile with full generated plan</short_description>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 07:53:09</sys_created_on>
+        <sys_id>d7d33b823b6945d582d9ff57e1f294b0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get Profile</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_ws_operation_d7d33b823b6945d582d9ff57e1f294b0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 07:53:09</sys_updated_on>
+        <web_service_definition display_value="Make Me Fit API">cb30c9650f474a4cb13f7f45ae54911a</web_service_definition>
+        <web_service_version display_value="v1">dc09f81e6c15499b9423caca669a28f6</web_service_version>
+    </sys_ws_operation>
+</record_update>

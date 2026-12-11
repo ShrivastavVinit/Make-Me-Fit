@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri>/api/x_1137390_make_me/make_me_fit/profile</default_operation_uri>
+        <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+        <http_method>GET</http_method>
+        <name>List Profiles</name>
+        <operation_script><![CDATA[(function process(request, response) {
+    var helper = new x_1137390_make_me.FitnessResponseHelper();
+    try {
+        var userId = gs.getUserID();
+        var gr = new GlideRecord('x_1137390_make_me_fit_profile');
+        gr.addQuery('user', userId);
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(25);
+        gr.query();
+        var profiles = [];
+        while (gr.next()) {
+            profiles.push({
+                sys_id: gr.getUniqueValue(),
+                goal: gr.getValue('goal'),
+                bmr: parseInt(gr.getValue('bmr'), 10) || 0,
+                target_calories: parseInt(gr.getValue('target_calories'), 10) || 0,
+                plan_version: gr.getValue('plan_version'),
+                created_on: gr.getValue('sys_created_on')
+            });
+        }
+        helper.success(response, {
+            profiles: profiles,
+            count: profiles.length,
+            limit: 25
+        });
+    } catch (ex) {
+        gs.error('[MMF] Profile list error: ' + ex.message);
+        helper.error(response, 'INTERNAL_ERROR', 'An unexpected error occurred', 500);
+    }
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_1137390_make_me/v1/make_me_fit/profile</operation_uri>
+        <produces>application/json</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/profile</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description>List current user fitness profiles</short_description>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 07:53:09</sys_created_on>
+        <sys_id>efc873d8797c47c1ab99f80c9bcb6d47</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>List Profiles</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_ws_operation_efc873d8797c47c1ab99f80c9bcb6d47</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 07:53:09</sys_updated_on>
+        <web_service_definition display_value="Make Me Fit API">cb30c9650f474a4cb13f7f45ae54911a</web_service_definition>
+        <web_service_version display_value="v1">dc09f81e6c15499b9423caca669a28f6</web_service_version>
+    </sys_ws_operation>
+</record_update>

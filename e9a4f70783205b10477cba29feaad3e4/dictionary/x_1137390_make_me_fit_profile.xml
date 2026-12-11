@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="7feabf8383605b10477cba29feaad3a3" label="Fitness Profile" max_length="40" name="x_1137390_make_me_fit_profile" type="collection">
+        <element label="BMR (kcal)" max_length="40" name="bmr" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Target Calories (kcal)" max_length="40" name="target_calories" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element choice="3" label="Gender" mandatory="true" max_length="40" name="gender" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Female" sequence="2" value="female"/>
+                <element inactive_on_update="false" label="Male" sequence="1" value="male"/>
+            </choice>
+        </element>
+        <element label="Weight (kg)" mandatory="true" max_length="40" name="weight" type="integer"/>
+        <element choice="3" label="Meal Preference" mandatory="true" max_length="40" name="meal_preference" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Vegetarian" sequence="1" value="veg"/>
+                <element inactive_on_update="false" label="Non-Vegetarian" sequence="2" value="non_veg"/>
+                <element inactive_on_update="false" label="Both" sequence="3" value="both"/>
+            </choice>
+        </element>
+        <element default="javascript:gs.getUserID()" display="true" label="User" mandatory="true" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <element label="Plan Version" max_length="20" name="plan_version" type="string"/>
+        <element label="Maintenance Calories (kcal)" max_length="40" name="maintenance_calories" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element choice="3" label="Goal" mandatory="true" max_length="40" name="goal" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Muscle Build" sequence="2" value="muscle_build"/>
+                <element inactive_on_update="false" label="Weight Gain" sequence="3" value="gain"/>
+                <element inactive_on_update="false" label="Fat Loss" sequence="1" value="fat_loss"/>
+            </choice>
+        </element>
+        <element label="Age" mandatory="true" max_length="40" name="age" type="integer"/>
+        <element label="Height (cm)" mandatory="true" max_length="40" name="height" type="integer"/>
+        <element label="Body Fat %" max_length="15" name="fat_percentage" type="decimal"/>
+        <index name="index">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

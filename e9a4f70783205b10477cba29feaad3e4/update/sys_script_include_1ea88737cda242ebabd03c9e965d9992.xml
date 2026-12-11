@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_1137390_make_me.FitnessEngine</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Public API facade for fitness calculations and plan generation</description>
+        <mobile_callable>false</mobile_callable>
+        <name>FitnessEngine</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[// Script Include: FitnessEngine
+// Public-facing facade that delegates to the internal ScriptIncludes.
+// NOTE: Script Include files must NOT import Glide APIs — they are auto-available at runtime.
+
+/* global Class, gs */
+/* eslint-disable no-undef */
+
+var FitnessEngine = Class.create();
+FitnessEngine.prototype = {
+    initialize: function () {
+        // No-op — stateless utility class
+    },
+
+    /**
+     * Calculates BMR, maintenance, and target calories for a profile object.
+     * Delegates to FitnessCalculator.
+     * @param {object} profile - { gender, weight, height, age, goal }
+     * @returns {object} { bmr, maintenanceCalories, targetCalories, warnings }
+     */
+    calculate: function (profile) {
+        var calculator = new x_1137390_make_me.FitnessCalculator();
+        return calculator.calculateAll(profile);
+    },
+
+    /**
+     * Validates fitness profile input data.
+     * Delegates to FitnessValidator.
+     * @param {object} data - The profile input object
+     * @returns {{ valid: boolean, errors: object }}
+     */
+    validate: function (data) {
+        var validator = new x_1137390_make_me.FitnessValidator();
+        return validator.validate(data);
+    },
+
+    /**
+     * Generates a 7-day meal plan.
+     * Delegates to FitnessMealPlan.
+     * @param {object} params - { targetCalories, mealPreference, goal }
+     * @returns {{ days: Array }}
+     */
+    generateMealPlan: function (params) {
+        var mealPlan = new x_1137390_make_me.FitnessMealPlan();
+        return mealPlan.generate(params.targetCalories, params.mealPreference, params.goal);
+    },
+
+    /**
+     * Generates a 7-day workout plan.
+     * Delegates to FitnessWorkoutPlan.
+     * @param {string} goal - 'fat_loss' | 'muscle_build' | 'gain'
+     * @returns {{ days: Array }}
+     */
+    generateWorkoutPlan: function (goal) {
+        var workoutPlan = new x_1137390_make_me.FitnessWorkoutPlan();
+        return workoutPlan.generate(goal);
+    },
+
+    type: 'FitnessEngine'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 07:53:05</sys_created_on>
+        <sys_id>1ea88737cda242ebabd03c9e965d9992</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FitnessEngine</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_script_include_1ea88737cda242ebabd03c9e965d9992</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 07:53:05</sys_updated_on>
+    </sys_script_include>
+</record_update>

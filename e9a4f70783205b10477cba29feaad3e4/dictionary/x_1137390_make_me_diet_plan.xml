@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="42f9c13083819390477cba29feaad329" label="Diet Plan" max_length="40" name="x_1137390_make_me_diet_plan" type="collection">
+        <element label="Target Calories (kcal)" max_length="40" name="total_calories" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Plan Data (JSON)" max_length="65000" name="plan_json" type="string"/>
+        <element label="Fitness Profile" mandatory="true" max_length="32" name="fitness_profile" reference="x_1137390_make_me_fit_profile" type="reference"/>
+        <element display="true" label="Summary" max_length="200" name="summary" type="string"/>
+        <element default="7" label="Days" max_length="40" name="days_count" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <index name="index">
+            <element name="fitness_profile"/>
+        </index>
+    </element>
+</database>

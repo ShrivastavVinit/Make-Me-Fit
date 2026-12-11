@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1137390_make_me_fit_profile</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Validate and Calculate Fitness Metrics</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+        var validator = new x_1137390_make_me.FitnessValidator();
+        var data = {
+            age: parseInt(current.getValue('age')),
+            gender: current.getValue('gender'),
+            height: parseInt(current.getValue('height')),
+            weight: parseInt(current.getValue('weight')),
+            fat_percentage: current.getValue('fat_percentage') ? parseFloat(current.getValue('fat_percentage')) : null,
+            meal_preference: current.getValue('meal_preference'),
+            goal: current.getValue('goal')
+        };
+        var result = validator.validate(data);
+        if (!result.valid) {
+            var msgs = [];
+            for (var field in result.errors) {
+                if (result.errors.hasOwnProperty(field)) {
+                    msgs.push(field + ': ' + result.errors[field]);
+                }
+            }
+            gs.addErrorMessage(msgs.join('; '));
+            current.setAbortAction(true);
+            return;
+        }
+        var calculator = new x_1137390_make_me.FitnessCalculator();
+        var metrics = calculator.calculateAll(data);
+        current.setValue('bmr', metrics.bmr);
+        current.setValue('maintenance_calories', metrics.maintenanceCalories);
+        current.setValue('target_calories', metrics.targetCalories);
+        current.setValue('plan_version', '1.0.0');
+    })(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 07:53:05</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>3cf90dedb3f446209c4eeb595718d890</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Validate and Calculate Fitness Metrics</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_script_3cf90dedb3f446209c4eeb595718d890</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 07:53:05</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=3cf90dedb3f446209c4eeb595718d890"/>
+</record_update>

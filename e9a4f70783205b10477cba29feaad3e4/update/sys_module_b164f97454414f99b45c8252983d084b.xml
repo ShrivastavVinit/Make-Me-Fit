@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "library",
+          "name": "sdk-build-plugins",
+          "group": "@servicenow",
+          "version": "4.14.2",
+          "author": "ServiceNow"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "x-1137390-make-me-fit",
+      "version": "1.0.0",
+      "bom-ref": "pkg:servicenow/x-1137390-make-me-fit@1.0.0?sys_scope_id=e9a4f70783205b10477cba29feaad3e4",
+      "description": "[BUILD AGENT GENERATED]:  A fitness application where users enter body metrics and goals. The server calculates BMR, maintenance calories and target calories, and generates a weekly meal plan and a 6-day gym routine. A dark-themed React UI shows results and exports the meal plan as a PDF.",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNLICENSED"
+          }
+        }
+      ],
+      "purl": "pkg:servicenow/x-1137390-make-me-fit@1.0.0?sys_scope_id=e9a4f70783205b10477cba29feaad3e4"
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "pkg:servicenow/x-1137390-make-me-fit@1.0.0?sys_scope_id=e9a4f70783205b10477cba29feaad3e4"
+    }
+  ]
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_1137390_make_me/x-1137390-make-me-fit/1.0.0/bom.json</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-19 07:53:04</sys_created_on>
+        <sys_id>b164f97454414f99b45c8252983d084b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1137390_make_me/x-1137390-make-me-fit/1.0.0/bom.json</sys_name>
+        <sys_package display_value="Make Me Fit" source="x_1137390_make_me">e9a4f70783205b10477cba29feaad3e4</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Make Me Fit">e9a4f70783205b10477cba29feaad3e4</sys_scope>
+        <sys_update_name>sys_module_b164f97454414f99b45c8252983d084b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-19 07:53:04</sys_updated_on>
+    </sys_module>
+</record_update>
